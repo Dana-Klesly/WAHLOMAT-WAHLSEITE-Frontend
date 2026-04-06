@@ -1,0 +1,76 @@
+<div class="auth-background"></div>
+
+<main class="auth-main">
+  <div class="auth-content">
+    <div class="login-form-container">
+      <h2>Anmelden</h2>
+
+      <form (ngSubmit)="onSubmit()" class="modern-form">
+
+        <div *ngIf="success" class="success">
+          {{ success }}
+        </div>
+        <div *ngIf="error" class="error">
+          {{ error }}
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-Mail Adresse</label>
+
+
+          <input type="email" id="email" name="email" [(ngModel)]="email" #emailRef="ngModel" required>
+          <p *ngIf="emailRef.invalid && emailRef.touched" class="error">Bitte gültige E-Mail eingeben!</p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Passwort</label>
+          <input type="password" id="password" name="password" [(ngModel)]="password" #passwordRef="ngModel" required>
+          <p *ngIf="passwordRef.invalid && passwordRef.touched" class="error">Bitte Passwort eingeben!</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          Login
+        </button>
+
+        <p class="form-footer">
+          <span class="text-light">Noch kein Konto? </span>
+          <a routerLink="/register">Jetzt registrieren</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="strips-container">
+      <div class="strip-column column-1">
+        <div class="strip-content">
+          <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
+          <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
+          <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
+          <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
+          <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
+
+          <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
+          <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
+          <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
+          <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
+          <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
+        </div>
+      </div>
+      <div class="strip-column column-2">
+        <div class="strip-content">
+          <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
+          <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
+          <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
+          <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
+          <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
+          <!-- duplikate für enndlos scroll effekt -->
+          <div class="strip-item"><img src="/img/strip_2.jpg" alt="Image 2"></div>
+          <div class="strip-item"><img src="/img/strip_4.jpg" alt="Image 4"></div>
+          <div class="strip-item"><img src="/img/strip_1.jpg" alt="Image 1"></div>
+          <div class="strip-item"><img src="/img/strip_3.jpg" alt="Image 3"></div>
+          <div class="strip-item"><img src="/img/strip_5.jpg" alt="Image 5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+

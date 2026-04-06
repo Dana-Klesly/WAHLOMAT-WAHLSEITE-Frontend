@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Admin Page Styles (mit Glas-Effekt & unscharfem Hintergrund)
+   ========================================================================== */
+
+.admin-page {
+  // Stellt sicher, dass die Seite den gesamten Bildschirm fuellt
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+// Unscharfer Hintergrund
+.admin-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  // Hintergrundbild mit festem Scroll-Verhalten
+  background: url('../../../../public/img/background.png') center/cover fixed;
+  filter: blur(5px);
+  z-index: -1;
+}
+
+.admin-card {
+  // Halbtransparenter Hintergrund fuer den Glas-Effekt
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(68, 68, 68, 0.5);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  padding: 40px;
+  width: 100%;
+  max-width: 600px;
+  color: #000000; // Standard-Textfarbe
+  position: relative;
+  z-index: 1;
+}
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-header h1 {
+  color: #232222;
+  margin-bottom: 30px;
+  font-size: 2em;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 10px;
+}
+
+.admin-content {
+  width: 100%;
+  text-align: center;
+}
+
+.admin-info, .admin-greeting {
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  color: #0e0b0b; // Helle Textfarbe
+}
+
+.admin-greeting {
+  font-weight: bold;
+  color: #101112; // Hellblaue Akzentfarbe
+}
+
+.btn-primary {
+  background-color: var(--color-primary); // Nutzt CSS-Variable für einheitliche Farben
+  color: var(--color-text-light);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #619e00; // Dunkleres Gruen bei Hover
+}
+
+/* Dark Mode */
+body.dark-mode .admin-page {
+  background: #1a1a1a; // Dunkler Hintergrund im Dark Mode
+}
+
+body.dark-mode .admin-page::before {
+  background: url('../../../../public/img/background.png') center/cover fixed;
+  // Dunklerer Filter im Dark Mode
+  filter: blur(5px) brightness(0.8);
+}
+
+body.dark-mode .admin-card {
+  // Dunklere Karte mit leicht transparenter Faerbung
+  background: rgba(44, 44, 44, 0.7);
+  border: 1px solid rgba(68, 68, 68, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .admin-header h1 {
+  color: #fff; // Weisse Ueberschrift bleibt erhalten
+}
+
+body.dark-mode .admin-info, body.dark-mode .admin-greeting {
+  color: #e0e0e0; // Helles Grau fuer Text im Dark Mode
+}
+
+body.dark-mode .admin-greeting {
+  color: #0082D1; // Dunkleres Blau im Dark Mode
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--color-primary); // Nutzt CSS-Variable
+  color: var(--color-text-light);
+}
+
+body.dark-mode .btn-primary:hover {
+  background-color: #619e00; // Dunkleres Grün bleibt erhalten
+}
+
+/* Button-Reihe im Admin-Profil */
+.admin-button-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;       // Abstand zwischen den Buttons
+  margin-top: 20px;
+}
+
+/* Responsive Design für die Admin-Seite */
+@media (max-width: 768px) {
+
+  /* Hauptkarte der Admin-Seite für mobile Geräte anpassen */
+  .admin-card {
+    margin: 10px !important;
+    padding: 15px !important;
+    width: calc(100% - 20px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Innerer Container für bessere Abstände auf kleinen Bildschirmen */
+  .admin-container {
+    padding: 10px !important;
+  }
+
+  /* Überschrift zentrieren und Größe anpassen */
+  .admin-header h1 {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Admin-Informationen und Begrüßungstext zentrieren */
+  .admin-info,
+  .admin-greeting {
+    text-align: center !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Button-Reihe in eine vertikale Spalte umwandeln und zentrieren */
+  .admin-button-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    width: 100% !important;
+    margin-top: 25px !important;
+    align-items: center !important;
+  }
+
+  /* Buttons: Schmaler in der Breite und höher in der Form */
+  .admin-button-row button {
+    width: 80% !important;
+    max-width: 250px !important;
+    padding: 20px 15px !important; /* Erhöht die vertikale Größe */
+    font-size: 1.1rem !important;
+    margin-left: 0 !important;
+    border-radius: 12px !important;
+    display: block !important;
+  }
+}

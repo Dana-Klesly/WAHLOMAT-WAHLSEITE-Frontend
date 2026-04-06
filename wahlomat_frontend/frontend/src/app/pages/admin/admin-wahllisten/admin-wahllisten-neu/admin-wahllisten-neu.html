@@ -1,0 +1,66 @@
+<div class="page"><!--name von aussen container-->
+  <h1>Neue Wahlliste erstellen</h1>
+
+  <div *ngIf="message" class="msg" [class.error]="messageType==='error'" [class.success]="messageType==='success'">
+    {{ message }}
+  </div>
+  <!--Beim neuladen der seite ist *ngIf="message" leer. Also sorgt ngIf dafuer das nichts angezeigt wird.
+   Drueckt der Admin aber auf Speichern wird ihm eine Rückmeldung angezeigt,
+  1. wenn in messege steht error kommt fehlermeldung z.B. Geben Sie der Liste einen Namen
+  2. wenn message ist sucess kommt eine erfolgsmeldung fuer das speichern-->
+
+  <div class="form"><!--div-class wieder fuer css-->
+    <label class="label">Name der Wahlliste</label><!--steht ueber eingabefeld als beschreibung, was eingegben werden soll-->
+    <input class="input" [(ngModel)]="name" placeholder="z.B. Liste 1" />
+    <!--input sagt es ist ein eingabefeld,[(ngModel)]="name" speichert eingabe in name und uebergibt an ts
+    placeholder="z.B. Liste 1" beispiel fuer Admin was eine gueltige eingabe ist-->
+
+    <label class="label">Gremium</label>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-select
+        [(value)]="gremium"
+        (selectionChange)="onGremiumChange()"
+        [panelClass]="'filter-panel'"
+      >
+        <mat-option [value]="null">Bitte auswählen</mat-option>
+
+        <mat-option *ngFor="let g of gremien" [value]="g">
+          {{ g.name }}<span *ngIf="g.fachbereichName"> ({{ g.fachbereichName }})</span>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+
+    <!-- Neuer Dropdown: nur sichtbar bei Fachbereichsrat oder Fachschaftsrat -->
+
+    <div *ngIf="showFachbereichDropdown()" class="field-group">
+
+      <label class="label">Fachbereich</label>
+
+      <mat-form-field appearance="outline" class="filter-field full-width">
+        <mat-select
+          [(value)]="fachbereich"
+          (selectionChange)="onFachbereichChange()"
+          [panelClass]="'filter-panel'"
+        >
+          <mat-option [value]="null">Bitte auswählen</mat-option>
+
+          <mat-option *ngFor="let fb of fachbereiche" [value]="fb">
+            {{ fb.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+
+
+    <!--eine schleife welche gremien anzeigt temporer dur let g,
+    durch auswahl wird gremium in ngvalue an ts uebergeben,{ g } zeigt gremium an-->
+
+    <div class="actions">
+      <button class="btn-secondary" type="button" routerLink="/admin/wahllisten"> Abbrechen </button>
+      <button class="btn-primary" (click)="speichern()">Speichern</button>
+    </div>
+  </div>
+</div>

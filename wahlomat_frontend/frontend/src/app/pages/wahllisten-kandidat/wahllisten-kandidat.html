@@ -1,0 +1,102 @@
+<div class="wahllisten-page-main">
+  <div class="wahllisten-content">
+
+    <div class="page-header">
+      <h2>Wahllisten</h2>
+      <p class="subtitle" *ngIf="!kandidatHatBewertet">
+        Tritt einer oder mehreren Wahllisten bei, damit deine Kandidatur gültig ist.
+      </p>
+
+      <p class="subtitle" *ngIf="kandidatHatBewertet">
+        Das sind deine Wahllisten.
+      </p>
+
+    </div>
+
+    <div *ngIf="!loading && !errorMsg && !kandidatHatBewertet" class="filterbar">
+    <label class="filter-label">Gremium</label>
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-select [(ngModel)]="selectedGremium">
+          <mat-option *ngFor="let g of gremien" [value]="g">
+            {{ g }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+
+    </div>
+
+    <div *ngIf="kandidatHatBewertet" class="message success status-banner">
+      Du hast deine Aussagen bereits bewertet. Änderungen an Wahllisten sind nicht mehr möglich.
+    </div>
+
+    <div *ngIf="loading" class="info">Lade Wahllisten…</div>
+
+    <div *ngIf="!loading && errorMsg" class="error">
+      {{ errorMsg }}
+    </div>
+
+    <div *ngIf="!loading && !errorMsg && gefilterteWahllisten.length === 0" class="info">
+      Keine Wahllisten verfügbar.
+    </div>
+
+
+    <!-- wahllisten-kandidat.html -->
+
+    <!-- ... (dein bisheriges HTML bis zur Liste) ... -->
+
+    <div class="list" *ngIf="!loading && gefilterteWahllisten.length > 0">
+      <!-- Wir iterieren weiterhin über die gefilterten Wahllisten -->
+      <div class="card-wrapper" *ngFor="let w of gefilterteWahllisten">
+
+        <!-- Die "card" wird jetzt zum klickbaren Element -->
+        <div class="card" (click)="toggleKandidatenAnzeige(w.id)" [class.active]="geoeffneteWahllisteId === w.id">
+          <div class="card-left">
+            <div class="title">{{ w.name }}</div>
+            <div class="meta" *ngIf="w.gremiumName || w.fachbereichName">
+              <span *ngIf="w.gremiumName">Gremium: {{ w.gremiumName }}</span>
+              <span *ngIf="w.fachbereichName"> • Fachbereich: {{ w.fachbereichName }}</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <!-- Die Buttons bleiben unverändert -->
+            <button *ngIf="!kandidatHatBewertet && !istEingetragen(w.id)" class="btn btn-add" (click)="hinzufuegen(w); $event.stopPropagation()">
+              Hinzufügen
+            </button>
+            <button *ngIf="!kandidatHatBewertet && istEingetragen(w.id)" class="btn btn-delete" (click)="loeschen(w); $event.stopPropagation()">
+              Entfernen
+            </button>
+          </div>
+        </div>
+
+
+
+
+      </div>
+    </div>
+
+
+    <!-- ✅ POPUP EINMAL, GLOBAL -->
+    <div class="popup-overlay" *ngIf="geoeffneteWahllisteId">
+      <div class="popup" (click)="$event.stopPropagation()">
+
+        <h3>Alle Kandidaten der {{ popupWahllistenName }}</h3>
+
+
+        <div *ngIf="kandidatenLaden">Lade Kandidaten…</div>
+
+        <ul *ngIf="!kandidatenLaden">
+          <li *ngFor="let k of kandidaten">
+            {{ k.vorname }} {{ k.nachname }}
+          </li>
+        </ul>
+
+        <button class="btn btn-close" (click)="schliesseKandidatenFenster()">
+          Schließen
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+</div>

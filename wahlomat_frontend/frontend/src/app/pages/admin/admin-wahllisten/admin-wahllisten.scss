@@ -1,0 +1,353 @@
+.page {
+  padding: 24px;/*gesmmte seite hat absand zum rand*/
+}
+
+
+.page-header h1 {/*ueberschrift */
+  font-size: 1.7rem;/*groesse*/
+  font-weight: 700;/*fett*/
+  margin: 0;/*kein abstand nach unten, weil header jetzt als block formatiert ist*/
+  padding: 0;/*kein innenabstand mehr, weil das padding jetzt am .page-header hängt*/
+
+  color: #222;/*sehr dunkles grau*/
+}
+
+.info-box {
+  background-color: rgba(255, 255, 255, 0.55); /* fast weiß, leicht transparent */
+  border-left: 6px solid #6dbf2a;              /* HTW-Grün */
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.info-box p {
+  margin: 0;
+  color: #2b2b2b;
+}
+
+.info-box p + p {
+  margin-top: 6px;
+}
+
+
+
+
+.list {
+  display: flex;/*horizontale Anordnung*/
+  flex-direction: column; /*vertikale Liste*/
+  gap: 8px;/*gleichmaesiger abstand*/
+}
+
+
+.name {/*name der wahlliste*/
+  font-weight: 600;/*dickere schrift*/
+  color: #222;/*gut lesbar*/
+}
+
+
+.empty {/*falls es noch keine listen gibt, der hinweiß*/
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  opacity: 0.8;
+}
+/*festlegung wo der neue Wahlliste-butten liegt*/
+.footer {/*footer bedeutet abschluss/ende, button fuer neue liste erstellen*/
+  margin-top: 18px;/*abstand nach oben zu wahllisten und button*/
+  display: flex;/*aktiviert flexbox*/
+  justify-content: flex-end;/*flexbox anweisung : horizontale ausrichtung*/
+}
+
+button {/*gilt fuer alle butten dieser seite*/
+  border: none;/*sehen einheitlich aus, egal welcher browser verwendet wird*/
+  border-radius: 10px;/*runde ecken*/
+  cursor: pointer;/*mauszeiger wird zur hand,wenn auf button geht*/
+  padding: 6px 10px;/*Innenabstand des Buttons*/
+}
+
+.btn-primary {/*hebt den butten neue Wahlliste erstellen deutlicher hervor*/
+  font-weight: 600;/*Macht die Schrift kräftiger*/
+}
+
+.btn-danger {/*beschreibung des loeschen-button*/
+  background-color: #d9534f;   /* Rot */
+  color:#ffffff; /*textfarbe*/
+  font-weight: 600;/*halbfett*/
+
+  border: none;/*ohne rand*/
+  border-radius: 10px;/*runde ecke*/
+  padding: 8px 12px;/*kleiner als andere Button*/
+  cursor: pointer;/*maus zeigt wieder hand*/
+}
+
+.btn-danger:hover {/*Gilt nur, wenn ein Element die Klasse .btn-danger hat und die Maus gerade darüber ist*/
+  background-color: #c64541;   /*hover macht das Buttonhintergrund beim raufgehen dunkler erscheint*/
+}
+
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);   /* dunkler Hintergrund */
+  display: flex;
+  align-items: center;              /* vertikal mittig */
+  justify-content: center;          /* horizontal mittig */
+  z-index: 9999;
+}
+
+.modal {
+  width: min(520px, 92vw);
+  background: rgba(235, 235, 235, 0.95); /* grau/weiß */
+  border-radius: 14px;
+  padding: 18px 22px;
+
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
+
+  /* optional: leichter Glass-Effekt */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #2b2b2b;
+}
+
+.modal-text {
+  text-align: center;
+  color: #2b2b2b;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center; /* Buttons mittig wie im Beispiel */
+}
+
+.modal-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.modal-btn.cancel {
+  background: rgba(74, 74, 74, 0.84);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+
+.modal-btn.cancel:hover {
+  background: rgba(35, 34, 34, 0.54);
+}
+
+/* grüner Bestätigen-Button */
+.modal-btn.confirm {
+  background: #6dbf2a; /* HTW-Grün */
+  color: white;
+}
+
+.modal-btn.confirm:hover {
+  background: #5cab24;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 18px 0;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+/* Der eigentliche "Kasten" vom mat-form-field */
+:host ::ng-deep .filter-field .mdc-text-field--outlined {
+  background: rgba(255, 255, 255, 0.85) !important; /* wie deine .row */
+  border-radius: 10px !important;                   /* wie deine .row */
+}
+
+/* Outline-Rand normal (sichtbar) */
+:host ::ng-deep .filter-field .mdc-notched-outline__leading,
+:host ::ng-deep .filter-field .mdc-notched-outline__notch,
+:host ::ng-deep .filter-field .mdc-notched-outline__trailing {
+  border-color: rgba(0, 0, 0, 0.08) !important;      /* wie deine borders */
+}
+
+/* Text im Feld */
+:host ::ng-deep .filter-field .mat-mdc-select-value {
+  color: #222 !important;
+  font-weight: 500 !important;
+}
+
+/* Label auch gut lesbar */
+:host ::ng-deep .filter-field .mdc-floating-label {
+  color: #222 !important;
+}
+/*  Fokus-Rand wieder GRÜN (muss NACH dem grauen Rand kommen) */
+:host ::ng-deep .filter-field.mat-focused .mdc-notched-outline__leading,
+:host ::ng-deep .filter-field.mat-focused .mdc-notched-outline__notch,
+:host ::ng-deep .filter-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #6dbf2a !important;
+}
+
+/* optional: grüner Glow wie Input */
+:host ::ng-deep .filter-field.mat-focused .mdc-text-field--outlined {
+  box-shadow: 0 0 0 2px rgba(109, 191, 42, 0.25) !important;
+}
+
+/* Labels in den Filtern sichtbar machen */
+.filters label {
+  color: #111;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.61);
+}
+
+.gremium-box {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+}
+
+.gremium-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.row {
+  margin-bottom: 6px;
+  display: grid; /* damit der Löschen-Button bei langen Namen nie überlappt */
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Button darf nicht umbrechen, wenn links viel Text steht */
+.row > .btn-danger {
+  white-space: nowrap;
+}
+
+
+.liste-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.liste-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.liste-name {
+  font-weight: 600;
+}
+
+.kandidaten-panel {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.40);
+}
+
+
+.kandidaten-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.kandidaten-empty {
+  opacity: 0.8;
+}
+
+.kandidaten-list {
+  margin: 0;
+  padding-left: 16px;
+}
+.kandidat-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.kandidat-row > .btn-danger {
+  white-space: nowrap;
+}
+
+/* Zweizeilige Darstellung */
+.kandidat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+}
+
+.k-name {
+  font-weight: 600;
+}
+
+.k-mat {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+
+.page-header {/*kopfbereich: ueberschrift links + "neue wahlliste" button rechts in gemeinsamer box*/
+  display: flex;/*flexbox sorgt dafuer, dass titel und button nebeneinander stehen*/
+  align-items: center;/*vertikal mittig ausgerichtet*/
+  justify-content: space-between;/*titel links, button rechts*/
+  gap: 12px;/*abstand zwischen titel und button*/
+
+
+  margin-bottom: 24px;/*abstand nach unten zum rest der seite*/
+  padding: 18px 14px;/*mehr innenabstand*/
+  background-color: rgba(255, 255, 255, 0.60);/*leichte weiße kachel */
+  border-radius: 12px;/*abgerundete ecken*/
+  border: 1px solid rgba(0, 0, 0, 0.08);/*feine abgrenzung vom rest*/
+}
+
+.create-btn {/*button darf nicht umbrechen, damit er kompakt bleibt*/
+  white-space: nowrap;
+  }
+
+.create-btn {/*button im header leicht hoeher*/
+  padding: 9px 16px;/*mehr innenabstand als standard-button*/
+  font-size: 0.95rem;/*leicht angepasste schriftgroesse */
+
+}

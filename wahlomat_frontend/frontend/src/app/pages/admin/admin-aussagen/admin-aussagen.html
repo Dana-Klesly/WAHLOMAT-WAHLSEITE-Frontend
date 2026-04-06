@@ -1,0 +1,91 @@
+
+
+<!-- Hauptcontainer fuer die Admin-Seite -->
+<div class="admin-page">
+  <!-- Karte fuer das Design der Aussagenverwaltung -->
+  <div class="admin-card">
+    <!-- Innerer Container fuer die Aussagen -->
+    <div class="aussagen-container">
+      <!-- Kopfzeile mit Titel und Erklaerung -->
+      <div class="aussagen-header">
+        <h1>Aussagen verwalten</h1>
+        <p class="info-text">Hier können Sie die Aussagen für den HTWahl-O-Mat hinzufügen und löschen.</p>
+      </div>
+
+      <!-- Steuerungselemente fuer Hinzufuegen und Loeschen -->
+      <div class="controls">
+        <!-- Button zum Starten des Hinzufuege-Modus -->
+        <!-- Ist deaktiviert, wenn gerade hinzugefuegt oder geloescht wird -->
+        <button class="btn-icon"
+                (click)="startAdding()"
+                [disabled]="isAdding || isDeleting">
+          <span class="icon">+</span> Aussage hinzufügen
+        </button>
+
+        <!-- Button zum Starten des Loesch-Modus -->
+        <!-- Ist deaktiviert, wenn hinzugefuegt wird, geloescht wird oder keine Aussagen vorhanden sind -->
+        <button class="btn-icon delete-mode"
+                (click)="startDeleting()"
+                [disabled]="isAdding || isDeleting || aussagen.length === 0">
+          <span class="icon">X</span> Löschmodus
+        </button>
+
+        <!-- Abbrechen-Button, der direkt neben dem Löschmodus-Button erscheint, wenn isDeleting true ist -->
+        <!-- Wird nur angezeigt, wenn der Loeschmodus aktiv ist -->
+        <button class="btn-icon abbrechen"
+                (click)="cancelDeleting()"
+                *ngIf="isDeleting"
+                [disabled]="isAdding">
+          <span class="icon">↩</span> Abbrechen
+        </button>
+      </div>
+
+      <!-- Neue Aussage -->
+      <div *ngIf="isAdding" class="add-form">
+        <input type="text"
+               [(ngModel)]="newAussage"
+               placeholder="Geben Sie eine Aussage ein..."
+               class="aussage-input">
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="cancelAdding()">Abbrechen</button>
+          <button class="btn-primary"
+                  (click)="saveAussage()"
+                  [disabled]="!newAussage.trim()">Speichern</button>
+        </div>
+      </div>
+
+      <!-- Liste -->
+      <div class="aussagen-list">
+        <div *ngFor="let aussage of aussagen" class="aussage-item">
+          <span class="aussage-text">{{ aussage.inhalt }}</span>
+
+          <!-- Loeschen-Button erscheint direkt neben der Aussage, sobald Loeschmodus aktiv ist -->
+          <button class="btn-danger"
+                  *ngIf="isDeleting"
+                  (click)="deleteAussage(aussage)">
+            Löschen
+          </button>
+        </div>
+
+        <p *ngIf="aussagen.length === 0" class="no-aussagen">
+          Es sind noch keine Aussagen gespeichert.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bestaetigungsmodal -->
+  <div *ngIf="showConfirmDelete" class="confirm-modal">
+    <div class="modal-content">
+      <h3>Sind Sie sich sicher?</h3>
+      <p>Möchten Sie diese Aussage wirklich löschen?</p>
+      <div class="modal-buttons">
+        <button class="btn-secondary" (click)="cancelDeleteModal()">Abbrechen</button>
+        <button class="btn-danger" (click)="deleteConfirmed()">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dunkle Hintergrund-Dunkelung -->
+  <div *ngIf="showConfirmDelete" class="modal-backdrop" (click)="cancelDeleteModal()"></div>
+</div>
